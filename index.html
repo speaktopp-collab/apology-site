@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry bndrii 💛</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #fceabb, #f8b500);
+  font-family: Georgia, serif;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* Envelope */
+.envelope {
+  width: 240px;
+  height: 160px;
+  background: white;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  transition: transform 0.3s;
+}
+
+.envelope:hover {
+  transform: scale(1.05);
+}
+
+.envelope span {
+  font-size: 3rem;
+}
+
+/* Letter */
+.letter {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 85vh;
+  background: #fdf6e3;
+  border-radius: 14px;
+  padding: 20px;
+  display: none;
+  text-align: center;
+  background-image: repeating-linear-gradient(
+    #fdf6e3,
+    #fdf6e3 28px,
+    #f5e6c8 29px
+  );
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+/* Polaroid photo */
+.polaroid {
+  background: white;
+  padding: 10px 10px 20px;
+  width: 140px;
+  margin: 10px auto 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  transform: rotate(-2deg);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.polaroid span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: #444;
+  font-weight: bold;
+}
+
+/* Text */
+#text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Floating emojis */
+.floating {
+  position: absolute;
+  bottom: -40px;
+  font-size: 1.6rem;
+  animation: floatUp 6s linear;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% { opacity: 0; transform: translateY(0); }
+  10% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-120vh); }
+}
+
+/* Music fallback button */
+#playBtn {
+  display: none;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #f8b500;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* Mobile tweaks */
+@media (max-width: 600px) {
+  .envelope {
+    width: 200px;
+    height: 140px;
+  }
+  .letter {
+    padding: 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openLetter()">
+  <span>💌😄</span>
+</div>
+
+<div class="letter" id="letter">
+  <h2>Hey bndrii 💛</h2>
+
+  <div class="polaroid">
+    <img src="her-photo.jpg" alt="Her photo">
+    <span>pijululuyyy</span>
+  </div>
+
+  <p id="text"></p>
+
+  <button id="playBtn">Play music 🎵</button>
+</div>
+
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+
+<script>
+const message = `I am really sorry bndrii 😔
+
+It’s me, the monkey here 🐒.
+My little monkey brain made a mistake… heheheh 😅
+I genuinely didn’t mean to hurt you at all.
+
+You matter to me more than you know,
+and things feel weird when you’re upset with me.
+I just want us to smile and laugh like before.
+
+Please forgive this monkey 🐒💛
+I promise to think better next time (or at least try 😄).
+
+Always,
+Your monkey`;
+
+let i = 0;
+
+function openLetter() {
+  document.querySelector('.envelope').style.display = 'none';
+  document.getElementById('letter').style.display = 'block';
+
+  const music = document.getElementById('music');
+  const playBtn = document.getElementById('playBtn');
+
+  music.volume = 0.4;
+  music.play().catch(() => {
+    playBtn.style.display = 'inline-block';
+    playBtn.onclick = () => music.play();
+  });
+
+  typeText();
+  setInterval(createFloating, 700);
+}
+
+function typeText() {
+  if (i < message.length) {
+    document.getElementById('text').innerHTML +=
+      message[i] === '\n' ? '<br>' : message[i];
+    i++;
+    setTimeout(typeText, 40);
+  }
+}
+
+function createFloating() {
+  const emojis = ['💖','✨','💛','😊'];
+  const el = document.createElement('div');
+  el.className = 'floating';
+  el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 7000);
+}
+</script>
+
+</body>
+</html>
